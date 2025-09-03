@@ -72,7 +72,11 @@ class _ChatHomePageState extends State<ChatHomePage> {
 
     try {
       // NOTE: Adjust host as needed for your environment
-      final uri = Uri.parse('ws://192.168.31.136:8080/ws/chat?username='
+      // For local/dev you can use:
+      // - Android emulator: ws://10.0.2.2:8080/ws/chat?username=...
+      // - Web/desktop locally: ws://localhost:8080/ws/chat?username=...
+      // For Heroku (HTTPS), use secure WebSocket (wss://):
+      final uri = Uri.parse('wss://chat-me-test-290a309379ed.herokuapp.com/ws/chat?username='
           '${Uri.encodeQueryComponent(name)}');
       final channel = WebSocketChannel.connect(uri);
 
